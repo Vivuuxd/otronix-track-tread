@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Routing is TanStack Router file routes (the platform's fixed router); do not add react-router. Why: the user asked for react-router, which this stack cannot use.
+- The site is always dark: theme tokens live once in `src/styles.css` and `<html>` carries `class="dark"`. Why: user requirement.
+- The contact form saves through a server function (`src/lib/quote.functions.ts`) into `quote_requests`, then notifies the project owner. Why: inquiries must never be lost in the browser.
+- Site copy, products, industries and contact details live in `src/lib/site-data.ts`. Why: one place to edit business facts.
