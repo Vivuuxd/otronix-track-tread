@@ -42,7 +42,8 @@ export function SiteDock() {
           {items.map((item) => {
             const { title, to, icon: Icon } = item;
             const hash = "hash" in item ? item.hash : undefined;
-            const active = !hash && pathname === to;
+            const active =
+              !hash && (pathname === to || (to !== "/" && pathname.startsWith(`${to}/`)));
             return (
               <Link
                 key={title}

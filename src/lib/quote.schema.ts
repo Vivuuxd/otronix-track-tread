@@ -1,14 +1,12 @@
 import { z } from "zod";
 
-export const PRODUCT_INTERESTS = [
-  "Rubber Track Pad",
-  "Compector Pad",
-  "Paver Tyres",
-  "Crusher Mounts",
-  "General inquiry",
-] as const;
+import { productNames } from "@/data/catalog";
 
-export type ProductInterest = (typeof PRODUCT_INTERESTS)[number];
+export const GENERAL_INQUIRY = "General inquiry";
+
+export const PRODUCT_INTERESTS: readonly string[] = [...productNames, GENERAL_INQUIRY];
+
+export type ProductInterest = string;
 
 export const quoteRequestSchema = z.object({
   name: z
@@ -27,7 +25,9 @@ export const quoteRequestSchema = z.object({
     .trim()
     .max(40, "Phone must be under 40 characters")
     .regex(/^[0-9+()\-.\s]*$/, "Enter a valid phone number"),
-  productInterest: z.enum(PRODUCT_INTERESTS, { message: "Choose a product" }),
+  productInterest: z
+    .string()
+    .refine((value) => PRODUCT_INTERESTS.includes(value), "Choose a product"),
   message: z
     .string()
     .trim()

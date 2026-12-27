@@ -7,7 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Hero } from "@/components/ui/tailwind-css-background-snippet";
 import { pageMeta, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
-import { industries, products } from "@/lib/site-data";
+import { ProductPhoto } from "@/components/site/product-photo";
+import { categories } from "@/data/catalog";
+import { industries } from "@/lib/site-data";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -20,7 +22,7 @@ const reasons = [
   {
     icon: Handshake,
     title: "Close to our customers",
-    text: "A US office in Austin, Texas, so American buyers deal with a team in their own market.",
+    text: "An office in Austin, Texas, so buyers deal with a team in their own market.",
   },
   {
     icon: Target,
@@ -30,12 +32,12 @@ const reasons = [
   {
     icon: ShieldCheck,
     title: "Specialists in rubber",
-    text: "Track pads, tyres and anti-vibration mounts are all we make, for the machines that depend on them.",
+    text: "Rubber-to-metal bonded parts are the whole range: track pads, mounts and solid tyres for the machines that depend on them.",
   },
   {
     icon: HeartHandshake,
     title: "Direct from the manufacturer",
-    text: "Every product is manufactured by our parent company, Movil Rubtech India LLP, in Ahmedabad.",
+    text: "Every product is made by our manufacturing partner, Movil Rubtech India LLP, in Ahmedabad.",
   },
 ];
 
@@ -60,8 +62,9 @@ function Index() {
             Reliability. Innovation. Specialization.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg font-light text-muted-foreground sm:text-xl">
-            Rubber track pads and anti-vibration products for heavy machinery, supplied to US
-            customers by Otronix International LLC. We are close to our customers.
+            Rubber track pads, vibration mounts and solid tyres for heavy machinery. Supplied by
+            Otronix International LLC and manufactured by Movil Rubtech India LLP. We are close to
+            our customers.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg">
@@ -77,37 +80,48 @@ function Index() {
       </Hero>
 
       <section aria-labelledby="featured-heading" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-        <Reveal>
-          <h2 id="featured-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Featured products
-          </h2>
-          <p className="mt-3 max-w-2xl font-light text-muted-foreground">
-            Four product lines built for pavers, excavators, compactors and crushing plant.
-          </p>
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="featured-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Product range
+            </h2>
+            <p className="mt-3 max-w-2xl font-light text-muted-foreground">
+              Seven product families for excavators, pavers, rollers, pile hammers, crushers and
+              general machinery.
+            </p>
+          </div>
+          <Button asChild variant="outline">
+            <Link to="/products">
+              View all products <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
         </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product, index) => (
-            <Reveal key={product.name} delay={index * 0.08}>
-              <Link
-                to="/products"
-                className="group block h-full overflow-hidden rounded-xl border border-border bg-card outline-hidden transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <div className="aspect-4/3 overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={product.alt}
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {categories.map((category, index) => (
+            <li key={category.id}>
+              <Reveal delay={(index % 4) * 0.06} className="h-full">
+                <Link
+                  to="/products"
+                  search={{ category: category.id }}
+                  hash="catalogue"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card outline-hidden transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <ProductPhoto
+                    src={category.image}
+                    alt={category.alt}
+                    className="aspect-4/3 [&>img]:transition-transform [&>img]:duration-500 group-hover:[&>img]:scale-105"
                   />
-                </div>
-                <div className="p-5">
-                  <h3 className="font-semibold">{product.name}</h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground">{product.summary}</p>
-                </div>
-              </Link>
-            </Reveal>
+                  <span className="block p-4 sm:p-5">
+                    <span className="block font-semibold">{category.name}</span>
+                    <span className="mt-1.5 block text-xs text-muted-foreground sm:text-sm">
+                      {category.description}
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section

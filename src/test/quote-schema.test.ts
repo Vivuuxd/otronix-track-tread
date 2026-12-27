@@ -7,7 +7,7 @@ const valid = {
   company: "Acme Paving",
   email: "jane@acme.com",
   phone: "+1 512 555 0100",
-  productInterest: "Rubber Track Pad",
+  productInterest: "Bolt-On Excavator Track Pad",
   message: "Need pads for two pavers.",
   trap: "",
 };

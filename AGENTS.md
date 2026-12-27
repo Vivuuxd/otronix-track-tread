@@ -33,4 +33,6 @@ use the editor.
 - Routing is TanStack Router file routes (the platform's fixed router); do not add react-router. Why: the user asked for react-router, which this stack cannot use.
 - The site is always dark: theme tokens live once in `src/styles.css` and `<html>` carries `class="dark"`. Why: user requirement.
 - The contact form saves through a server function (`src/lib/quote.functions.ts`) into `quote_requests`, then notifies the project owner. Why: inquiries must never be lost in the browser.
-- Site copy, products, industries and contact details live in `src/lib/site-data.ts`. Why: one place to edit business facts.
+- Industries and contact details live in `src/lib/site-data.ts`; products, categories, specs and filtering live in `src/data/catalog.ts` (tables in `src/data/fitment.ts`). Why: one place to edit business facts, and the catalogue PDF is the only source for specs.
+- Product photos are CDN asset pointers in `src/assets/products`, exposed by key through `src/data/product-images.ts`; show them with `ProductPhoto` on the light `bg-photo` tile. Why: the photos are shot on white and the site is dark.
+- The quote form is one component (`src/components/site/quote-form.tsx`) used by the contact page and every product page; its product list comes from the catalogue. Why: one validated path into `quote_requests`.

@@ -42,6 +42,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-photo: var(--photo);
+  --color-photo-foreground: var(--photo-foreground);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -81,6 +83,9 @@
   --border: #1d2535;
   --input: #1d2535;
   --ring: #1f5bff;
+  /* Light studio tile behind product photographs, which are shot on white. */
+  --photo: #f7fafb;
+  --photo-foreground: #0a0e18;
   --chart-1: #1f5bff;
   --chart-2: #2257d6;
   --chart-3: #9aa6bd;
