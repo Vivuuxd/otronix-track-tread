@@ -14,6 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
+      custom_enquiries: {
+        Row: {
+          application: string
+          company: string
+          country: string
+          created_at: string
+          dimensions: string
+          email: string
+          equipment_model: string
+          files: NonNullable<Json>
+          id: string
+          material: string
+          name: string
+          notes: string
+          phone: string
+          quantity: string
+          requirement: string
+        }
+        ComputedFields: never
+        Insert: {
+          application?: string
+          company?: string
+          country: string
+          created_at?: string
+          dimensions?: string
+          email: string
+          equipment_model?: string
+          files?: NonNullable<Json>
+          id?: string
+          material?: string
+          name: string
+          notes?: string
+          phone?: string
+          quantity?: string
+          requirement: string
+        }
+        Update: {
+          application?: string
+          company?: string
+          country?: string
+          created_at?: string
+          dimensions?: string
+          email?: string
+          equipment_model?: string
+          files?: NonNullable<Json>
+          id?: string
+          material?: string
+          name?: string
+          notes?: string
+          phone?: string
+          quantity?: string
+          requirement?: string
+        }
+        Relationships: []
+      }
       quote_requests: {
         Row: {
           company: string
