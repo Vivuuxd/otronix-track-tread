@@ -102,6 +102,24 @@ export const applications = [
 
 export type ApplicationId = (typeof applications)[number]["id"];
 
+/**
+ * Industries the catalogue names, each with the equipment types whose products the catalogue
+ * documents for it. An empty list means the catalogue names the industry but ties no specific
+ * product to it, so the finder shows no match rather than a guessed one.
+ */
+export const industryGroups: { id: string; label: string; equipment: ApplicationId[] }[] = [
+  { id: "road-construction", label: "Road Construction", equipment: ["pavers", "rollers"] },
+  { id: "earthmoving", label: "Earthmoving Equipment", equipment: ["excavators", "piling"] },
+  { id: "mining-crushing", label: "Mining & Crushing", equipment: ["crushers"] },
+  { id: "generator-sets", label: "Generator Sets", equipment: ["engines"] },
+  { id: "pump", label: "Pump Industries", equipment: ["hvac"] },
+  { id: "material-handling", label: "Material Handling", equipment: ["handling"] },
+  { id: "plastic", label: "Plastic Industries", equipment: [] },
+  { id: "hydraulic", label: "Hydraulic Industries", equipment: [] },
+  { id: "machine-tools", label: "Machine Tools", equipment: [] },
+  { id: "pharmaceutical", label: "Pharmaceutical Industries", equipment: [] },
+];
+
 export type SpecTable = { title: string; note?: string; columns: string[]; rows: string[][] };
 export type ProductImage = { src: string; alt: string };
 
@@ -123,6 +141,10 @@ export type CatalogProduct = {
   images: ProductImage[];
   /** Set when the pictures are catalogue pictures rather than product photographs. */
   imageNote?: string;
+  /** Rubber hardness as documented; undefined because the catalogue gives no figures. */
+  hardness?: string;
+  /** URL of a real GLB/GLTF model of the part. Never set this to a photograph. */
+  model3d?: string;
 };
 
 const photos = (alt: string, ...sources: string[]): ProductImage[] =>
@@ -865,11 +887,24 @@ export function relatedProducts(product: CatalogProduct, limit = 3): CatalogProd
   return [...same, ...shared, ...rest].slice(0, limit);
 }
 
-export type CatalogFilter = { q?: string; category?: string; application?: string; sort?: string };
+export type CatalogFilter = {
+  q?: string;
+  category?: string;
+  application?: string;
+  industry?: string;
+  sort?: string;
+};
 
 export function filterCatalog(filter: CatalogFilter): CatalogProduct[] {
   const query = filter.q?.trim().toLowerCase() ?? "";
+  const industry = filter.industry
+    ? industryGroups.find((group) => group.id === filter.industry)
+    : undefined;
   const result = catalog.filter((product) => {
+    if (filter.industry) {
+      if (!industry) return false;
+      if (!product.applications.some((id) => industry.equipment.includes(id))) return false;
+    }
     if (filter.category && product.categoryId !== filter.category) return false;
     if (filter.application && !product.applications.some((id) => id === filter.application)) {
       return false;

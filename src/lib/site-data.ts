@@ -24,6 +24,8 @@ export const industries: { name: string; icon: LucideIcon }[] = [
 ];
 
 export const contact = {
+  /** Business WhatsApp number confirmed by the company. */
+  whatsapp: { display: "+91 9898399599", number: "919898399599" },
   usa: {
     company: "Otronix International LLC",
     addressLines: ["5900 Balcones Drive STE 100", "Austin, TX 78731"],

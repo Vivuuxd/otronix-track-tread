@@ -42,6 +42,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
   --color-photo: var(--photo);
   --color-photo-foreground: var(--photo-foreground);
   --color-ring-offset-background: var(--background);
@@ -63,33 +64,36 @@
 :root,
 .dark {
   color-scheme: dark;
-  --radius: 0.75rem;
-  --background: #05070d;
-  --foreground: #f5f7fb;
-  --card: #0a0e18;
-  --card-foreground: #f5f7fb;
+  --radius: 0.375rem;
+  /* Otronix palette: navy #071326, secondary navy #0b1d3a, white, warm cream #ede4d3. */
+  --background: #071326;
+  --foreground: #ffffff;
+  --card: #0b1d3a;
+  --card-foreground: #ffffff;
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: #1f5bff;
-  --primary-foreground: #ffffff;
-  --secondary: #141a28;
-  --secondary-foreground: #f5f7fb;
-  --muted: #121827;
-  --muted-foreground: #9aa6bd;
-  --accent: #2257d6;
+  --primary: #ede4d3;
+  --primary-foreground: #071326;
+  --secondary: #12284d;
+  --secondary-foreground: #ffffff;
+  --muted: #0e2244;
+  --muted-foreground: #a9b5c9;
+  --accent: #173360;
   --accent-foreground: #ffffff;
   --destructive: #c52b2b;
   --destructive-foreground: #ffffff;
-  --border: #1d2535;
-  --input: #1d2535;
-  --ring: #1f5bff;
+  --border: #1c335a;
+  --input: #1c335a;
+  --ring: #ede4d3;
+  /* Orange is for small accents only: status dots, map markers, the active finder step. */
+  --highlight: #e8782e;
   /* Light studio tile behind product photographs, which are shot on white. */
   --photo: #f7fafb;
-  --photo-foreground: #0a0e18;
-  --chart-1: #1f5bff;
-  --chart-2: #2257d6;
-  --chart-3: #9aa6bd;
-  --chart-4: #141a28;
+  --photo-foreground: #071326;
+  --chart-1: #ede4d3;
+  --chart-2: #e8782e;
+  --chart-3: #a9b5c9;
+  --chart-4: #12284d;
   --chart-5: #c52b2b;
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
@@ -100,13 +104,9 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 
-  --gradient-hero: radial-gradient(125% 125% at 50% 10%, #000 40%, var(--primary) 100%);
-  --gradient-hero-soft: radial-gradient(
-    125% 125% at 50% 10%,
-    #000 55%,
-    color-mix(in oklab, var(--primary) 45%, #000) 100%
-  );
-  --shadow-glow: 0 0 18px 2px color-mix(in oklab, var(--primary) 55%, transparent);
+  --gradient-hero: radial-gradient(120% 90% at 50% 0%, var(--card) 0%, var(--background) 70%);
+  --gradient-hero-soft: linear-gradient(180deg, var(--card) 0%, var(--background) 100%);
+  --shadow-glow: 0 0 14px 1px color-mix(in oklab, var(--primary) 35%, transparent);
 }
 
 @utility bg-hero {
@@ -135,5 +135,73 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+}
+
+/*
+ * First-visit intro. Pure CSS so it always finishes and never traps the visitor: it ignores
+ * pointer input, is skipped once per session (data-intro on <html>) and for reduced motion.
+ */
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  pointer-events: none;
+  animation: intro-out 0.5s ease 2.1s forwards;
+}
+
+.intro-loader-mark {
+  animation: intro-mark 0.7s cubic-bezier(0.6, 0, 0.2, 1) 1.5s forwards;
+}
+
+.intro-loader-bar {
+  animation: intro-fade 0.3s ease 1.45s forwards;
+}
+
+.intro-loader-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-bar 1.25s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
+}
+
+@keyframes intro-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-mark {
+  to {
+    transform: translateX(38vw);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+html[data-intro="seen"] .intro-loader {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader {
+    display: none;
   }
 }
