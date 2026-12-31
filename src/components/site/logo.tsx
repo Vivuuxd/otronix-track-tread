@@ -8,11 +8,11 @@ export function Logo({ className }: { className?: string }) {
       to="/"
       aria-label="Otronix home"
       className={cn(
-        "inline-flex rounded-md text-2xl font-extrabold tracking-tight text-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex rounded-sm text-xl font-extrabold tracking-[0.25em] text-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
-      <span className="text-primary">O</span>tronix
+      OTRONIX
     </Link>
   );
 }

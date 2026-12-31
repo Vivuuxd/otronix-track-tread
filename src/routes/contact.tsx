@@ -29,7 +29,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const linkClass =
-  "rounded-sm text-foreground outline-hidden hover:text-primary focus-visible:ring-2 focus-visible:ring-ring";
+  "rounded-sm text-foreground outline-hidden hover:text-brand focus-visible:ring-2 focus-visible:ring-ring";
 
 function Contact() {
   const { product } = Route.useSearch();
@@ -54,7 +54,7 @@ function Contact() {
             <p className="mt-1 text-sm text-muted-foreground">{contact.usa.company}</p>
             <address className="mt-4 space-y-3 text-sm not-italic">
               <p className="flex gap-3">
-                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <span>
                   {contact.usa.addressLines.map((line) => (
                     <span key={line} className="block">
@@ -64,7 +64,7 @@ function Contact() {
                 </span>
               </p>
               <p className="flex gap-3">
-                <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <a href={`mailto:${contact.usa.email}`} className={`${linkClass} break-all`}>
                   {contact.usa.email}
                 </a>
@@ -79,19 +79,19 @@ function Contact() {
             </p>
             <address className="mt-4 space-y-3 text-sm not-italic">
               <p className="flex gap-3">
-                <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <a href={contact.india.phoneHref} className={linkClass}>
                   {contact.india.phone}
                 </a>
               </p>
               <p className="flex gap-3">
-                <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <a href={`mailto:${contact.india.email}`} className={`${linkClass} break-all`}>
                   {contact.india.email}
                 </a>
               </p>
               <p className="flex gap-3">
-                <Factory aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <Factory aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <span>
                   <span className="block text-muted-foreground">Factory</span>
                   {contact.india.factoryLines.map((line) => (
@@ -112,7 +112,7 @@ function Contact() {
               aria-hidden="true"
               className="absolute inset-0 -z-10 bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-size-[32px_32px] opacity-60"
             />
-            <MapPin aria-hidden="true" className="size-8 text-primary" />
+            <MapPin aria-hidden="true" className="size-8 text-brand" />
             <p className="text-sm font-medium">{contact.usa.mapQuery}</p>
             <Button asChild variant="outline" size="sm">
               <a href={mapUrl} target="_blank" rel="noopener noreferrer">

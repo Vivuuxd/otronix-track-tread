@@ -172,7 +172,7 @@ function Products() {
                       <span className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
                         {category.description}
                       </span>
-                      <span className="mt-auto pt-3 text-xs text-primary">
+                      <span className="mt-auto pt-3 text-xs text-brand">
                         {count} {count === 1 ? "product" : "products"}
                       </span>
                     </span>

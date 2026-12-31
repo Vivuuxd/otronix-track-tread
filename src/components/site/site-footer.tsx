@@ -60,7 +60,7 @@ export function SiteFooter() {
           ))}
           <a
             href={`mailto:${contact.usa.email}`}
-            className="mt-1 inline-block rounded-sm text-foreground outline-hidden hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1 inline-block rounded-sm text-foreground outline-hidden hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
           >
             {contact.usa.email}
           </a>

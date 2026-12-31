@@ -288,7 +288,7 @@ function ProductDetail() {
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             {product.features.map((feature) => (
               <li key={feature} className="flex gap-2.5">
-                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <span>{feature}</span>
               </li>
             ))}

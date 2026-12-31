@@ -53,7 +53,7 @@ function Index() {
           className="mx-auto w-full max-w-6xl px-5 py-24 text-center sm:px-8"
         >
           <div className="mb-8 text-3xl font-extrabold tracking-tight" aria-hidden="true">
-            <span className="text-primary">O</span>tronix
+            <span className="text-brand">O</span>tronix
           </div>
           <Badge className="gap-2 px-3 py-1">
             <span className="size-1.5 rounded-full bg-primary-foreground" aria-hidden="true" />
@@ -146,7 +146,7 @@ function Index() {
                   delay={(index % 3) * 0.06}
                   className="flex h-full flex-col items-start gap-4 rounded-xl border border-border bg-secondary p-5 sm:flex-row sm:items-center"
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-primary">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-brand">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <span className="min-w-0 text-sm font-medium sm:text-base">{name}</span>
@@ -170,7 +170,7 @@ function Index() {
               delay={(index % 2) * 0.08}
               className="rounded-xl border border-border bg-card p-6"
             >
-              <Icon aria-hidden="true" className="size-6 text-primary" />
+              <Icon aria-hidden="true" className="size-6 text-brand" />
               <h3 className="mt-4 text-lg font-semibold">{title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{text}</p>
             </Reveal>

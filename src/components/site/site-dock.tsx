@@ -69,7 +69,7 @@ export function SiteDock() {
                 >
                   <DockLabel>{title}</DockLabel>
                   <DockIcon>
-                    <Icon aria-hidden="true" className="size-full text-primary" />
+                    <Icon aria-hidden="true" className="size-full text-brand" />
                   </DockIcon>
                 </DockItem>
               </Link>

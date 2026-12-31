@@ -144,13 +144,13 @@ function About() {
           </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             <Reveal className="rounded-xl border border-border bg-secondary p-6">
-              <Building2 aria-hidden="true" className="size-6 text-primary" />
+              <Building2 aria-hidden="true" className="size-6 text-brand" />
               <h3 className="mt-4 font-semibold">Otronix International LLC</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Sales, quotations and customer service for international customers.
               </p>
               <address className="mt-4 flex gap-3 text-sm not-italic">
-                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <span>
                   {contact.usa.addressLines.map((line) => (
                     <span key={line} className="block">
@@ -161,13 +161,13 @@ function About() {
               </address>
             </Reveal>
             <Reveal delay={0.08} className="rounded-xl border border-border bg-secondary p-6">
-              <Handshake aria-hidden="true" className="size-6 text-primary" />
+              <Handshake aria-hidden="true" className="size-6 text-brand" />
               <h3 className="mt-4 font-semibold">Movil Rubtech India LLP</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Manufacturer and exporter of rubber-to-metal bonded products.
               </p>
               <address className="mt-4 flex gap-3 text-sm not-italic">
-                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                 <span>
                   {contact.india.factoryLines.map((line) => (
                     <span key={line} className="block">
@@ -229,12 +229,12 @@ function About() {
               delay={index * 0.08}
               className="rounded-xl border border-border bg-card p-6"
             >
-              <Icon aria-hidden="true" className="size-6 text-primary" />
+              <Icon aria-hidden="true" className="size-6 text-brand" />
               <h4 className="mt-4 font-semibold">{title}</h4>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {items.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -256,7 +256,7 @@ function About() {
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
               {qualityPolicy.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -269,7 +269,7 @@ function About() {
                 delay={index * 0.08}
                 className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-xl border border-border bg-secondary p-5"
               >
-                <Icon aria-hidden="true" className="size-6 text-primary" />
+                <Icon aria-hidden="true" className="size-6 text-brand" />
                 <div>
                   <h3 className="font-semibold">{title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{text}</p>
@@ -295,7 +295,7 @@ function About() {
               key={name}
               className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border border-border bg-card p-4"
             >
-              <Icon aria-hidden="true" className="size-5 text-primary" />
+              <Icon aria-hidden="true" className="size-5 text-brand" />
               <span className="text-sm font-medium">{name}</span>
             </li>
           ))}
@@ -304,7 +304,7 @@ function About() {
 
       <section aria-labelledby="support-heading" className="px-5 pb-20 sm:px-8">
         <Reveal className="mx-auto max-w-6xl rounded-2xl border border-border bg-card p-8 sm:p-12">
-          <Globe2 aria-hidden="true" className="size-7 text-primary" />
+          <Globe2 aria-hidden="true" className="size-7 text-brand" />
           <h2 id="support-heading" className="mt-4 text-3xl font-bold tracking-tight">
             Global customer support
           </h2>

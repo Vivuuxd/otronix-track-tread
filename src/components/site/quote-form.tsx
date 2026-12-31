@@ -107,7 +107,7 @@ export function QuoteForm({ product, title = "Inquiry form" }: QuoteFormProps) {
     <>
       {sent ? (
         <div role="status" className="flex flex-col items-start gap-4 py-8">
-          <CheckCircle2 aria-hidden="true" className="size-10 text-primary" />
+          <CheckCircle2 aria-hidden="true" className="size-10 text-brand" />
           <h2 className="text-2xl font-bold tracking-tight">Inquiry received</h2>
           <p className="text-sm text-muted-foreground">
             Thank you. We have your details and will get back to you by email.

@@ -43,6 +43,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-highlight: var(--highlight);
+  --color-brand: var(--brand);
   --color-photo: var(--photo);
   --color-photo-foreground: var(--photo-foreground);
   --color-ring-offset-background: var(--background);
@@ -65,15 +66,15 @@
 .dark {
   color-scheme: dark;
   --radius: 0.375rem;
-  /* Otronix palette: navy #071326, secondary navy #0b1d3a, white, warm cream #ede4d3. */
+  /* Otronix palette: navy #071326, secondary navy #0b1d3a, white, navy blue #2748a8. */
   --background: #071326;
   --foreground: #ffffff;
   --card: #0b1d3a;
   --card-foreground: #ffffff;
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: #ede4d3;
-  --primary-foreground: #071326;
+  --primary: #2748a8;
+  --primary-foreground: #ffffff;
   --secondary: #12284d;
   --secondary-foreground: #ffffff;
   --muted: #0e2244;
@@ -84,13 +85,15 @@
   --destructive-foreground: #ffffff;
   --border: #1c335a;
   --input: #1c335a;
-  --ring: #ede4d3;
+  --ring: #7f9be6;
+  /* Readable tint of the navy blue for small text and icons on the navy background. */
+  --brand: #9db4f0;
   /* Orange is for small accents only: status dots, map markers, the active finder step. */
   --highlight: #e8782e;
   /* Light studio tile behind product photographs, which are shot on white. */
   --photo: #f7fafb;
   --photo-foreground: #071326;
-  --chart-1: #ede4d3;
+  --chart-1: #2748a8;
   --chart-2: #e8782e;
   --chart-3: #a9b5c9;
   --chart-4: #12284d;
@@ -164,7 +167,7 @@
 .intro-loader-bar > span {
   display: block;
   height: 100%;
-  background: var(--primary);
+  background: var(--brand);
   transform: scaleX(0);
   transform-origin: left;
   animation: intro-bar 1.25s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
