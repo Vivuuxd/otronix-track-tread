@@ -29,6 +29,7 @@ import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/products/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const product = productBySlug(params.slug);
     if (!product) throw notFound();

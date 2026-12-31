@@ -23,6 +23,7 @@ import { pageMeta } from "@/lib/seo";
 import { contact, industries } from "@/lib/site-data";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: pageMeta(
       "About Us — Otronix International LLC",

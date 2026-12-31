@@ -3,8 +3,11 @@ import { getRouterInstance } from "@tanstack/react-start";
 
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
-// TODO: If empty, configure the public site origin before publishing.
-const BASE_URL = "";
+import { catalog } from "@/data/catalog";
+import { isSitemapRouteIncluded, sitemapPathForLocation } from "@/lib/sitemap";
+import { SITE_URL } from "@/lib/seo";
+
+const BASE_URL = SITE_URL;
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
@@ -19,7 +22,19 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
         const router = await getRouterInstance();
         const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
-        // Add queries for dynamic pages selected for SEO, using sitemapPathForLocation.
+        const productRoute = "/products/$slug";
+        if (isSitemapRouteIncluded(router.routesById[productRoute])) {
+          for (const product of catalog) {
+            const location = router.buildLocation({
+              to: productRoute,
+              params: { slug: product.slug },
+              search: () => ({}),
+              hash: "",
+            });
+            const path = sitemapPathForLocation(router, location, productRoute);
+            if (path) entries.push({ path });
+          }
+        }
         if (entries.length === 0) {
           return new Response(
             'No pages are included in this sitemap. Check route decisions and ancestor exclusions. Setting "exclude-subtree" on the root excludes the entire site.',

@@ -40,6 +40,7 @@ function compact(filter: CatalogFilter): CatalogFilter {
 }
 
 export const Route = createFileRoute("/products/")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>): CatalogFilter => {
     const filter: CatalogFilter = {};
     const q = text(search["q"]);

@@ -14,6 +14,7 @@ function isProductInterest(value: unknown): value is ProductInterest {
 }
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>): { product?: ProductInterest } => {
     const product = search["product"];
     return isProductInterest(product) ? { product } : {};
