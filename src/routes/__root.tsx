@@ -13,9 +13,12 @@ import { useEffect, type ReactNode } from "react";
 
 import { MotionConfig } from "framer-motion";
 
+import { CompareBar } from "@/components/site/compare-bar";
 import { SiteDock } from "@/components/site/site-dock";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Toaster } from "@/components/ui/sonner";
+import "@/i18n";
+import { CompareProvider } from "@/lib/compare";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -138,24 +141,27 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <MotionConfig reducedMotion="user">
-        <div className="flex min-h-screen flex-col">
-          <a
-            href="#main"
-            className="sr-only rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
-          >
-            Skip to content
-          </a>
-          <main id="main" key={pathname} className="flex-1 animate-in fade-in duration-500">
-            <Outlet />
-          </main>
-          <div className="pb-28">
-            <SiteFooter />
+      <CompareProvider>
+        <MotionConfig reducedMotion="user">
+          <div className="flex min-h-screen flex-col">
+            <a
+              href="#main"
+              className="sr-only rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+            >
+              Skip to content
+            </a>
+            <main id="main" key={pathname} className="flex-1 animate-in fade-in duration-500">
+              <Outlet />
+            </main>
+            <div className="pb-28">
+              <SiteFooter />
+            </div>
           </div>
-        </div>
-        <SiteDock />
-        <Toaster theme="dark" position="top-center" />
-      </MotionConfig>
+          <CompareBar />
+          <SiteDock />
+          <Toaster theme="dark" position="top-center" />
+        </MotionConfig>
+      </CompareProvider>
     </QueryClientProvider>
   );
 }
